@@ -1,0 +1,796 @@
+[
+    {
+        "id": "dbb47952ee40ed45",
+        "type": "tab",
+        "label": "Autoplastek Película (UI+CM, SIM 10s=5min)",
+        "disabled": false,
+        "info": "Película compacta con Cambio de Molde y simulación: cada 10s avanza 5 minutos virtuales."
+    },
+    {
+        "id": "46a4102ddbc45bf0",
+        "type": "ui_text_input",
+        "z": "dbb47952ee40ed45",
+        "name": "Máquina",
+        "label": "Máquina",
+        "group": "ec3caf30189cbf01",
+        "order": 1,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "mode": "text",
+        "delay": 0,
+        "topic": "maquina",
+        "sendOnBlur": true,
+        "x": 160,
+        "y": 100,
+        "wires": [
+            [
+                "5ce3ed4b01401c26"
+            ]
+        ]
+    },
+    {
+        "id": "14b0553d5137f2ba",
+        "type": "ui_text_input",
+        "z": "dbb47952ee40ed45",
+        "name": "GAP (A/B/C)",
+        "label": "GAP (A/B/C)",
+        "group": "ec3caf30189cbf01",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "mode": "text",
+        "delay": 0,
+        "topic": "gap",
+        "sendOnBlur": true,
+        "x": 170,
+        "y": 140,
+        "wires": [
+            [
+                "5ce3ed4b01401c26"
+            ]
+        ]
+    },
+    {
+        "id": "d12920fd358c75c5",
+        "type": "ui_text_input",
+        "z": "dbb47952ee40ed45",
+        "name": "Operador (ID)",
+        "label": "Operador (ID)",
+        "group": "ec3caf30189cbf01",
+        "order": 3,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "mode": "text",
+        "delay": 0,
+        "topic": "operador",
+        "sendOnBlur": true,
+        "x": 180,
+        "y": 180,
+        "wires": [
+            [
+                "5ce3ed4b01401c26"
+            ]
+        ]
+    },
+    {
+        "id": "e80a424eb1c27fe3",
+        "type": "ui_text_input",
+        "z": "dbb47952ee40ed45",
+        "name": "Nº de parte",
+        "label": "Nº de parte",
+        "group": "ec3caf30189cbf01",
+        "order": 4,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "mode": "text",
+        "delay": 0,
+        "topic": "parte",
+        "sendOnBlur": true,
+        "x": 170,
+        "y": 220,
+        "wires": [
+            [
+                "5ce3ed4b01401c26"
+            ]
+        ]
+    },
+    {
+        "id": "c9820f4df1524c22",
+        "type": "ui_text_input",
+        "z": "dbb47952ee40ed45",
+        "name": "Lote de resina",
+        "label": "Lote de resina",
+        "group": "ec3caf30189cbf01",
+        "order": 5,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "mode": "text",
+        "delay": 0,
+        "topic": "resinaLote",
+        "sendOnBlur": true,
+        "x": 180,
+        "y": 260,
+        "wires": [
+            [
+                "5ce3ed4b01401c26"
+            ]
+        ]
+    },
+    {
+        "id": "3ba19dbec7e4a5ac",
+        "type": "ui_dropdown",
+        "z": "dbb47952ee40ed45",
+        "name": "Turno",
+        "label": "Turno",
+        "place": "Selecciona",
+        "group": "ec3caf30189cbf01",
+        "order": 6,
+        "width": 6,
+        "height": 1,
+        "options": [
+            {
+                "label": "1º (06:00–14:00)",
+                "value": "T1",
+                "type": "str"
+            },
+            {
+                "label": "2º (14:00–21:00)",
+                "value": "T2",
+                "type": "str"
+            },
+            {
+                "label": "3º (21:00–06:00)",
+                "value": "T3",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "turno",
+        "x": 160,
+        "y": 300,
+        "wires": [
+            [
+                "5ce3ed4b01401c26"
+            ]
+        ]
+    },
+    {
+        "id": "2c381fceefac8fe2",
+        "type": "ui_date_picker",
+        "z": "dbb47952ee40ed45",
+        "name": "Fecha",
+        "label": "Fecha",
+        "group": "ec3caf30189cbf01",
+        "order": 7,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "topic": "fecha",
+        "x": 150,
+        "y": 340,
+        "wires": [
+            [
+                "5ce3ed4b01401c26"
+            ]
+        ]
+    },
+    {
+        "id": "4f864f6b8e5ec84f",
+        "type": "ui_button",
+        "z": "dbb47952ee40ed45",
+        "group": "ec3caf30189cbf01",
+        "order": 8,
+        "width": 6,
+        "height": 1,
+        "passthru": false,
+        "label": "Iniciar Turno",
+        "icon": "play_arrow",
+        "payload": "INIT",
+        "payloadType": "str",
+        "topic": "",
+        "x": 150,
+        "y": 380,
+        "wires": [
+            [
+                "d62d14aa45ec2933"
+            ]
+        ]
+    },
+    {
+        "id": "5ce3ed4b01401c26",
+        "type": "function",
+        "z": "dbb47952ee40ed45",
+        "name": "save ident (flow.ident.*)",
+        "func": "let ident = flow.get('ident') || {}; if (msg.topic) ident[msg.topic] = msg.payload; flow.set('ident', ident); return null;",
+        "outputs": 0,
+        "x": 0,
+        "y": 0,
+        "wires": []
+    },
+    {
+        "id": "d62d14aa45ec2933",
+        "type": "function",
+        "z": "dbb47952ee40ed45",
+        "name": "generar filas + SIM init",
+        "func": "const ident = flow.get('ident') || {};\nconst req = ['maquina','gap','operador','parte','turno','fecha'];\nconst faltan = req.filter(k=>!ident[k]);\nif (faltan.length) { node.warn('Faltan: '+faltan.join(', ')); return null; }\nlet start='06:00', end='14:00';\nif (ident.turno==='T2'){ start='14:00'; end='21:00'; }\nif (ident.turno==='T3'){ start='21:00'; end='06:00'; }\nfunction hhmm2min(s){ const [h,m]=s.split(':').map(Number); return h*60+m; }\nfunction pad(n){ return (n<10?'0':'')+n; }\nfunction min2hhmm(m){ const h=Math.floor((m/60)%24); const mm=m%60; return pad(h)+':'+pad(mm); }\nlet rows=[]; let m0=hhmm2min(start), m1=hhmm2min(end);\nif (ident.turno==='T3' && m1<m0) m1+=24*60;\nfor (let m=m0+5; m<m1; m+=5){\n  const mm=m%(24*60); const ts=min2hhmm(mm); const is30=(mm%30)===0; const slot=is30?ts:'';\n  rows.push({slot, ts, state:'', prod_ok:0, scrap:0, comentario:''});\n}\nconst tsEnd = min2hhmm(m1%(24*60));\nrows.push({slot: tsEnd, ts: tsEnd, state:'', prod_ok:0, scrap:0, comentario:''});\nflow.set('filasTurno', rows);\nflow.set('objetivo_slot', 0);\nflow.set('cm_active', false); flow.set('cm_start', null); flow.set('cm_end', null);\n// SIM: reloj virtual\nflow.set('sim_m0', m0+5); // primer slot\nflow.set('sim_m1', m1);   // fin turno\nflow.set('sim_m',  m0+5); // puntero actual\nnode.status({fill:'green',shape:'dot',text:'Turno listo (SIM 10s=5min)'});\nreturn {payload: rows};",
+        "outputs": 1,
+        "x": 470,
+        "y": 380,
+        "wires": [
+            [
+                "d6ba928007f7457d"
+            ]
+        ]
+    },
+    {
+        "id": "34efffd23aaa3be9",
+        "type": "ui_dropdown",
+        "z": "dbb47952ee40ed45",
+        "name": "Estado persistente",
+        "label": "Estado",
+        "tooltip": "",
+        "place": "",
+        "group": "0948f5011a9bb8de",
+        "order": 0,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "multiple": false,
+        "options": [
+            {
+                "label": "Producción",
+                "value": "PROD",
+                "type": "str"
+            },
+            {
+                "label": "Paro prog. (AP)",
+                "value": "AP",
+                "type": "str"
+            },
+            {
+                "label": "Cambio de molde (CM)",
+                "value": "CM",
+                "type": "str"
+            },
+            {
+                "label": "Organización (PO)",
+                "value": "PO",
+                "type": "str"
+            },
+            {
+                "label": "Avería máquina (AMQ)",
+                "value": "AMQ",
+                "type": "str"
+            },
+            {
+                "label": "Avería molde (AMO)",
+                "value": "AMO",
+                "type": "str"
+            },
+            {
+                "label": "Ajuste (AJ)",
+                "value": "AJ",
+                "type": "str"
+            }
+        ],
+        "payload": "PROD",
+        "topic": "estado",
+        "topicType": "str",
+        "className": "",
+        "x": 160,
+        "y": 460,
+        "wires": [
+            [
+                "d78f6058399e0468"
+            ]
+        ]
+    },
+    {
+        "id": "d78f6058399e0468",
+        "type": "function",
+        "z": "dbb47952ee40ed45",
+        "name": "save estado_unico",
+        "func": "flow.set('estado_unico', msg.payload || 'PROD'); return null;",
+        "outputs": 0,
+        "x": 0,
+        "y": 0,
+        "wires": []
+    },
+    {
+        "id": "da5de114b52147a1",
+        "type": "inject",
+        "z": "dbb47952ee40ed45",
+        "name": "SIM: cada 10s = +5min",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "10",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payloadType": "date",
+        "x": 160,
+        "y": 500,
+        "wires": [
+            [
+                "7932ee6a9ca21c46"
+            ]
+        ]
+    },
+    {
+        "id": "7932ee6a9ca21c46",
+        "type": "function",
+        "z": "dbb47952ee40ed45",
+        "name": "pintar slot (reloj virtual)",
+        "func": "function pad(n){return (n<10?'0':'')+n}\nfunction min2hhmm(m){ const h=Math.floor((m/60)%24); const mm=m%60; return pad(h)+':'+pad(mm); }\nlet m = flow.get('sim_m'); const m1 = flow.get('sim_m1');\nif (m===null || m===undefined){ node.status({fill:'red',shape:'ring',text:'Inicia el turno primero'}); return null; }\nconst filas = flow.get('filasTurno')||[];\nconst estado=flow.get('estado_unico')||'PROD';\nconst ts = min2hhmm(m % (24*60));\nlet changed=false; for (let r of filas){ if (r.ts===ts){ r.state=estado; changed=true; break; } }\nif (changed){ flow.set('filasTurno', filas); }\n// avanzar +5min virtuales\nm += 5; if (m > m1) { m = m1; node.status({fill:'blue',shape:'dot',text:'Fin del turno (SIM)'}); } else { node.status({fill:'green',shape:'dot',text:'SIM pintó '+ts}); }\nflow.set('sim_m', m);\nif (changed) return {payload: filas};\nreturn null;",
+        "outputs": 1,
+        "x": 470,
+        "y": 500,
+        "wires": [
+            [
+                "d6ba928007f7457d",
+                "79f0c766c86f3196"
+            ]
+        ]
+    },
+    {
+        "id": "09ef8ea26a62b183",
+        "type": "ui_button",
+        "z": "dbb47952ee40ed45",
+        "group": "0948f5011a9bb8de",
+        "order": 1,
+        "width": 6,
+        "height": 1,
+        "label": "Iniciar cambio de molde",
+        "icon": "build",
+        "payload": "START_CM",
+        "payloadType": "str",
+        "x": 200,
+        "y": 540,
+        "wires": [
+            [
+                "18c15838b7e67c53"
+            ]
+        ]
+    },
+    {
+        "id": "18c15838b7e67c53",
+        "type": "function",
+        "z": "dbb47952ee40ed45",
+        "name": "CM → iniciar (estado=CM)",
+        "func": "function pad(n){return (n<10?'0':'')+n}\nconst m = flow.get('sim_m');\nif (m===null || m===undefined){ node.warn('Inicia el turno antes de CM'); return null; }\nconst ts = (function(min){ const h=Math.floor((min/60)%24), mm=min%60; return pad(h)+':'+pad(mm); })(m % (24*60));\nflow.set('cm_active', true); flow.set('cm_start', ts); flow.set('cm_end', null); flow.set('estado_unico','CM');\nnode.status({fill:'blue',shape:'dot',text:'CM desde '+ts});\nreturn null;",
+        "outputs": 0,
+        "x": 0,
+        "y": 0,
+        "wires": []
+    },
+    {
+        "id": "040d357a81f09151",
+        "type": "ui_button",
+        "z": "dbb47952ee40ed45",
+        "group": "0948f5011a9bb8de",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "label": "Terminar cambio de molde",
+        "icon": "done",
+        "payload": "END_CM",
+        "payloadType": "str",
+        "x": 210,
+        "y": 580,
+        "wires": [
+            [
+                "1c22a9870209f6ea"
+            ]
+        ]
+    },
+    {
+        "id": "1c22a9870209f6ea",
+        "type": "function",
+        "z": "dbb47952ee40ed45",
+        "name": "CM → fin (abrir modal)",
+        "func": "function pad(n){return (n<10?'0':'')+n}\nif (!flow.get('cm_active')){ node.warn('No hay CM activo'); return null; }\nconst m = flow.get('sim_m');\nconst ts = (function(min){ const h=Math.floor((min/60)%24), mm=min%60; return pad(h)+':'+pad(mm); })(m % (24*60));\nflow.set('cm_end', ts);\nreturn {topic:'OPEN_CM_MODAL'};",
+        "outputs": 1,
+        "x": 470,
+        "y": 580,
+        "wires": [
+            [
+                "26e75ee0c5738e3f"
+            ]
+        ]
+    },
+    {
+        "id": "26e75ee0c5738e3f",
+        "type": "ui_template",
+        "z": "dbb47952ee40ed45",
+        "group": "0948f5011a9bb8de",
+        "name": "Modal CM (comentario)",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "format": "<script>(function(scope){var open=function(){var inj=angular.element(document.body).injector();var $mdDialog=inj.get('$mdDialog');scope.cm={comentario:''};$mdDialog.show({template:'<md-dialog aria-label=\"Comentario CM\" style=\"min-width:420px\"><md-toolbar><div class=\"md-toolbar-tools\"><h2>Comentario de Cambio de Molde</h2></div></md-toolbar><md-dialog-content style=\"padding:16px\"><p>Describe brevemente el CM realizado.</p><md-input-container class=\"md-block\"><label>Comentario</label><textarea ng-model=\"cm.comentario\" rows=\"4\"></textarea></md-input-container></md-dialog-content><md-dialog-actions layout=\"row\" layout-align=\"end center\"><md-button ng-click=\"cancel()\">Cancelar</md-button><md-button class=\"md-primary\" ng-click=\"ok()\">Guardar</md-button></md-dialog-actions></md-dialog>',clickOutsideToClose:false,controller:['$scope','$mdDialog',function($scope,$mdDialog){$scope.cm=scope.cm;$scope.cancel=function(){ $mdDialog.cancel();};$scope.ok=function(){ $mdDialog.hide($scope.cm.comentario||'');};}]}).then(function(text){scope.send({topic:'CM_COMMENT',payload:text});},function(){scope.send({topic:'CM_COMMENT',payload:''});});};scope.$watch('msg',function(m){if(!m)return;if(m.topic==='OPEN_CM_MODAL')open();});})(scope);</script>",
+        "x": 690,
+        "y": 580,
+        "wires": [
+            [
+                "72f04dd4e3e6f645"
+            ]
+        ]
+    },
+    {
+        "id": "72f04dd4e3e6f645",
+        "type": "function",
+        "z": "dbb47952ee40ed45",
+        "name": "Aplicar CM al intervalo",
+        "func": "if (msg.topic!=='CM_COMMENT') return null;\nconst filas = flow.get('filasTurno')||[];\nconst start = flow.get('cm_start');\nconst end   = flow.get('cm_end');\nconst comment = msg.payload||'';\nif (!start || !end){ node.warn('Faltan marcas de CM'); return null; }\nfunction toMin(ts){ const [h,m]=ts.split(':').map(Number); return h*60+m; }\nlet s = toMin(start), e = toMin(end); if (e < s) e += 1440;\nfor (const r of filas){ let t = toMin(r.ts); if (t < s) t += 1440; if (t>=s && t<=e){ r.state='CM'; if (comment && !r.comentario) r.comentario = comment; } }\nflow.set('filasTurno', filas);\nflow.set('cm_active', false); flow.set('cm_start', null); flow.set('cm_end', null); flow.set('estado_unico','PROD');\nnode.status({fill:'green',shape:'dot',text:'CM aplicado'});\nreturn {payload: filas};",
+        "outputs": 1,
+        "x": 920,
+        "y": 580,
+        "wires": [
+            [
+                "d6ba928007f7457d",
+                "79f0c766c86f3196"
+            ]
+        ]
+    },
+    {
+        "id": "d6ba928007f7457d",
+        "type": "ui_template",
+        "z": "dbb47952ee40ed45",
+        "group": "0948f5011a9bb8de",
+        "name": "Tabla Película (compacta)",
+        "order": 4,
+        "width": 24,
+        "height": 14,
+        "format": "<style>.film-table{width:100%;border-collapse:collapse;font-size:14px}.film-table th,.film-table td{border:1px solid #ddd;padding:4px;text-align:center}.film-table th.sticky{position:sticky;top:0;background:#fafafa;z-index:1}.slot{width:72px;font-weight:600}.dot{width:14px;height:14px;border-radius:3px;display:inline-block;background:#eee}.state-PROD{background:#2ecc71}.state-AP{background:#95a5a6}.state-CM{background:#f39c12}.state-PO{background:#f1c40f}.state-AMQ{background:#e74c3c}.state-AMO{background:#8e44ad}.state-AJ{background:#3498db}input[type=number]{width:80px}input[type=text]{min-width:160px}.readonly{background:#fafafa}</style><table class=\"film-table\"><thead><tr><th class=\"sticky\">Hora</th><th class=\"sticky\">PROD</th><th class=\"sticky\">AP</th><th class=\"sticky\">CM</th><th class=\"sticky\">PO</th><th class=\"sticky\">AMQ</th><th class=\"sticky\">AMO</th><th class=\"sticky\">AJ</th><th class=\"sticky\">Pzas OK</th><th class=\"sticky\">Scrap</th><th class=\"sticky\">Comentario</th></tr></thead><tbody><tr ng-repeat=\"r in rows track by $index\" ng-class=\"{readonly: $last}\"><td class=\"slot\">{{r.slot}}</td><td><div class=\"dot\" ng-class=\"{'state-PROD': r.state==='PROD'}\"></div></td><td><div class=\"dot\" ng-class=\"{'state-AP': r.state==='AP'}\"></div></td><td><div class=\"dot\" ng-class=\"{'state-CM': r.state==='CM'}\"></div></td><td><div class=\"dot\" ng-class=\"{'state-PO': r.state==='PO'}\"></div></td><td><div class=\"dot\" ng-class=\"{'state-AMQ': r.state==='AMQ'}\"></div></td><td><div class=\"dot\" ng-class=\"{'state-AMO': r.state==='AMO'}\"></div></td><td><div class=\"dot\" ng-class=\"{'state-AJ': r.state==='AJ'}\"></div></td><td><input type=\"number\" ng-model=\"r.prod_ok\" ng-change=\"changed(r)\" ng-disabled=\"$last\"></td><td><input type=\"number\" ng-model=\"r.scrap\" ng-change=\"changed(r)\" ng-disabled=\"$last\"></td><td><input type=\"text\" ng-model=\"r.comentario\" placeholder=\"Opcional\" ng-change=\"changed(r)\" ng-disabled=\"$last\"></td></tr></tbody></table><script>(function(scope){scope.rows=scope.rows||[];scope.$watch('msg',function(m){if(!m)return;if(Array.isArray(m.payload))scope.rows=m.payload;});scope.changed=function(r){scope.send({payload:angular.copy(r)});};})(scope);</script>",
+        "x": 670,
+        "y": 380,
+        "wires": [
+            [
+                "79f0c766c86f3196"
+            ]
+        ]
+    },
+    {
+        "id": "79f0c766c86f3196",
+        "type": "function",
+        "z": "dbb47952ee40ed45",
+        "name": "onEdit → guarda y recalcula",
+        "func": "let filas=flow.get('filasTurno')||[]; if(Array.isArray(msg.payload)){filas=msg.payload;} else if (msg.payload && msg.payload.ts){const f=msg.payload; const i=filas.findIndex(r=>r.ts===f.ts); if(i>=0) filas[i]=f; else filas.push(f);} flow.set('filasTurno', filas); return {payload: filas};",
+        "outputs": 1,
+        "x": 940,
+        "y": 380,
+        "wires": [
+            [
+                "f1b0b546a64fe480",
+                "89e320fc91aec3ef"
+            ]
+        ]
+    },
+    {
+        "id": "f1b0b546a64fe480",
+        "type": "function",
+        "z": "dbb47952ee40ed45",
+        "name": "calcular indicadores (TU por estado)",
+        "func": "const filas=msg.payload||flow.get('filasTurno')||[]; const objetivo_slot=flow.get('objetivo_slot')||0; const objetivoTotal=filas.length*objetivo_slot; const buenas=filas.reduce((a,f)=>a+(+f.prod_ok||0),0); const scrap=filas.reduce((a,f)=>a+(+f.scrap||0),0); const tiempoUtil=filas.reduce((a,f)=> a + (f.state==='PROD'?5:0),0); const trs=objetivoTotal>0? (buenas/objetivoTotal)*100:0; const scrapPct=(buenas+scrap)>0? (scrap/(buenas+scrap))*100:0; flow.set('totales',{buenas,scrap,objetivoTotal,tiempoUtil,trs,scrapPct}); return [{topic:'TRS',payload:+trs.toFixed(1)},{topic:'Scrap %',payload:+scrapPct.toFixed(2)},{payload:'Buenas: '+buenas+'  |  Objetivo: '+objetivoTotal+'  |  Tiempo útil: '+tiempoUtil+' min'}];",
+        "outputs": 3,
+        "x": 1190,
+        "y": 380,
+        "wires": [
+            [
+                "e362cfc96dfb5f5e"
+            ],
+            [
+                "3d23a14645eb9f2f"
+            ],
+            [
+                "6ef91ca52a40b2fa"
+            ]
+        ]
+    },
+    {
+        "id": "89e320fc91aec3ef",
+        "type": "function",
+        "z": "dbb47952ee40ed45",
+        "name": "Distribución de tiempo por estado",
+        "func": "const filas=msg.payload||flow.get('filasTurno')||[]; const estados=['PROD','AP','CM','PO','AMQ','AMO','AJ']; const mapa=Object.fromEntries(estados.map(e=>[e,0])); for(const f of filas){ mapa[f.state||'PROD'] += 5; } return {payload: estados.map(e=>mapa[e]||0), labels: estados, topic:'Minutos por estado'};",
+        "outputs": 1,
+        "x": 1210,
+        "y": 420,
+        "wires": [
+            [
+                "8f7c81c16f19e9c3"
+            ]
+        ]
+    },
+    {
+        "id": "e362cfc96dfb5f5e",
+        "type": "ui_gauge",
+        "z": "dbb47952ee40ed45",
+        "name": "TRS",
+        "group": "08c421e4b9d39d56",
+        "order": 1,
+        "width": 6,
+        "height": 3,
+        "gtype": "gage",
+        "title": "TRS (%)",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#ca3838",
+            "#e6e600",
+            "#00b500"
+        ],
+        "x": 0,
+        "y": 0,
+        "wires": []
+    },
+    {
+        "id": "3d23a14645eb9f2f",
+        "type": "ui_gauge",
+        "z": "dbb47952ee40ed45",
+        "name": "Scrap %",
+        "group": "08c421e4b9d39d56",
+        "order": 2,
+        "width": 6,
+        "height": 3,
+        "gtype": "gage",
+        "title": "Scrap (%)",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "10",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "x": 0,
+        "y": 0,
+        "wires": []
+    },
+    {
+        "id": "6ef91ca52a40b2fa",
+        "type": "ui_text",
+        "z": "dbb47952ee40ed45",
+        "group": "08c421e4b9d39d56",
+        "order": 3,
+        "width": 12,
+        "height": 1,
+        "name": "Totales",
+        "label": "Totales",
+        "format": "{{msg.payload}}",
+        "x": 0,
+        "y": 0,
+        "wires": []
+    },
+    {
+        "id": "8f7c81c16f19e9c3",
+        "type": "ui_chart",
+        "z": "dbb47952ee40ed45",
+        "name": "Minutos por estado",
+        "group": "08c421e4b9d39d56",
+        "order": 4,
+        "width": 12,
+        "height": 4,
+        "chartType": "bar",
+        "legend": "false",
+        "xformat": "auto",
+        "interpolate": "linear",
+        "nodata": "Sin datos",
+        "ymin": "0",
+        "useOneColor": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e"
+        ],
+        "outputs": 1,
+        "x": 510,
+        "y": 60,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "btn-export-csv",
+        "type": "ui_button",
+        "z": "dbb47952ee40ed45",
+        "group": "grp-export",
+        "order": 1,
+        "width": 6,
+        "height": 1,
+        "label": "Exportar a Excel (CSV)",
+        "icon": "download",
+        "payload": "EXPORT_CSV",
+        "payloadType": "str",
+        "x": 1550,
+        "y": 180,
+        "wires": [
+            [
+                "fn-make-csv"
+            ]
+        ]
+    },
+    {
+        "id": "fn-make-csv",
+        "type": "function",
+        "z": "dbb47952ee40ed45",
+        "name": "Construir CSV (con BOM) + guardar ruta",
+        "func": "function esc(s){ if(s===undefined||s===null) return ''; s=String(s); if(/[\",\\n]/.test(s)) return '\"'+s.replace(/\"/g,'\"\"')+'\"'; return s; }\nfunction pad(n){ return (n<10?'0':'')+n; }\nconst ident = flow.get('ident')||{};\nconst filas = flow.get('filasTurno')||[];\nconst tot   = flow.get('totales')||{};\nconst hoy = new Date();\nconst y = hoy.getFullYear();\nconst m = pad(hoy.getMonth()+1);\nconst d = pad(hoy.getDate());\nconst folio = (Date.now()+\"\").slice(-8);\nconst fname = `pelicula_${y}${m}${d}_${ident.turno||'T?' }_${ident.maquina||'M??'}_${folio}.csv`;\nlet out = '';\n// BOM para Excel UTF-8\nout += '\\uFEFF';\n// Encabezado de identificación\nout += 'Maquina,'+esc(ident.maquina||'')+'\\n';\nout += 'GAP,'+esc(ident.gap||'')+'\\n';\nout += 'Operador,'+esc(ident.operador||'')+'\\n';\nout += 'Parte,'+esc(ident.parte||'')+'\\n';\nout += 'Fecha,'+esc(ident.fecha||'')+'\\n';\nout += 'Turno,'+esc(ident.turno||'')+'\\n';\nout += '\\n';\n// Encabezado de tabla (Película compacta)\nconst cols = ['Hora','Estado','Pzas OK','Scrap','Comentario'];\nout += cols.join(',')+'\\n';\nfor (const r of filas){\n  out += [esc(r.slot||r.ts||''), esc(r.state||''), esc(r.prod_ok||0), esc(r.scrap||0), esc(r.comentario||'')].join(',')+'\\n';\n}\nout += '\\n';\n// Totales e indicadores (para Supervisor)\nout += 'Buenas,'+esc(tot.buenas||0)+'\\n';\nout += 'Scrap total,'+esc(tot.scrap||0)+'\\n';\nout += 'Tiempo útil (min),'+esc(tot.tiempoUtil||0)+'\\n';\nout += 'Objetivo total,'+esc(tot.objetivoTotal||0)+'\\n';\nout += 'TRS (%),'+esc((tot.trs!==undefined)? Number(tot.trs).toFixed(1):'')+'\\n';\nout += 'Scrap (%),'+esc((tot.scrapPct!==undefined)? Number(tot.scrapPct).toFixed(2):'')+'\\n';\nmsg.payload = out;\nmsg.filename = '/data/autoplastek_export/'+fname;\nflow.set('last_csv', msg.filename);\nreturn msg;",
+        "outputs": 1,
+        "x": 1850,
+        "y": 180,
+        "wires": [
+            [
+                "file-csv",
+                "toast-ok"
+            ]
+        ]
+    },
+    {
+        "id": "file-csv",
+        "type": "file",
+        "z": "dbb47952ee40ed45",
+        "name": "Guardar CSV",
+        "filename": "",
+        "appendNewline": false,
+        "createDir": true,
+        "overwriteFile": "true",
+        "encoding": "utf8",
+        "x": 2110,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "toast-ok",
+        "type": "ui_toast",
+        "z": "dbb47952ee40ed45",
+        "position": "top right",
+        "displayTime": "4",
+        "highlight": "",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "raw": false,
+        "topic": "Exportación",
+        "name": "Aviso",
+        "x": 2110,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "httpin-lastcsv",
+        "type": "http in",
+        "z": "dbb47952ee40ed45",
+        "name": "GET /autoplastek/export/ultimo",
+        "url": "/autoplastek/export/ultimo",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 1600,
+        "y": 240,
+        "wires": [
+            [
+                "fn-load-last"
+            ]
+        ]
+    },
+    {
+        "id": "fn-load-last",
+        "type": "function",
+        "z": "dbb47952ee40ed45",
+        "name": "Cargar último CSV + headers",
+        "func": "const filename = flow.get('last_csv');\nif(!filename){\n    msg.statusCode = 404;\n    msg.payload = 'No hay exportaciones aún';\n    return [null, msg];\n}\nmsg.filename = filename;\nconst base = filename.split('/').pop() || 'pelicula.csv';\nmsg.headers = {\n  'Content-Type': 'text/csv; charset=utf-8',\n  'Content-Disposition': 'attachment; filename=\"'+base+'\"'\n};\nreturn [msg, null];",
+        "outputs": 2,
+        "x": 1880,
+        "y": 240,
+        "wires": [
+            [
+                "filein-csv"
+            ],
+            [
+                "httpres"
+            ]
+        ]
+    },
+    {
+        "id": "filein-csv",
+        "type": "file in",
+        "z": "dbb47952ee40ed45",
+        "name": "Leer CSV",
+        "filename": "",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "x": 2100,
+        "y": 240,
+        "wires": [
+            [
+                "httpres"
+            ]
+        ]
+    },
+    {
+        "id": "httpres",
+        "type": "http response",
+        "z": "dbb47952ee40ed45",
+        "name": "Descarga CSV",
+        "statusCode": "",
+        "headers": {},
+        "x": 2300,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "ec3caf30189cbf01",
+        "type": "ui_group",
+        "z": "dbb47952ee40ed45",
+        "name": "Identificación",
+        "tab": "a2accbc87ffc2111",
+        "order": 1,
+        "disp": true,
+        "width": 24
+    },
+    {
+        "id": "0948f5011a9bb8de",
+        "type": "ui_group",
+        "z": "dbb47952ee40ed45",
+        "name": "Captura Hora x Hora (compacta)",
+        "tab": "a2accbc87ffc2111",
+        "order": 2,
+        "disp": true,
+        "width": 24
+    },
+    {
+        "id": "08c421e4b9d39d56",
+        "type": "ui_group",
+        "z": "dbb47952ee40ed45",
+        "name": "Indicadores",
+        "tab": "a2accbc87ffc2111",
+        "order": 3,
+        "disp": true,
+        "width": 24
+    },
+    {
+        "id": "grp-export",
+        "type": "ui_group",
+        "z": "dbb47952ee40ed45",
+        "name": "Exportar",
+        "tab": "tab-ui",
+        "order": 5,
+        "disp": true,
+        "width": 24
+    },
+    {
+        "id": "a2accbc87ffc2111",
+        "type": "ui_tab",
+        "z": "dbb47952ee40ed45",
+        "name": "Auto Plastek",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "62f2ad917c662341",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
